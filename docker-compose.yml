@@ -1,0 +1,48 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: ai-support-backend
+
+    ports:
+      - "8000:8000"
+
+    environment:
+
+      DATABASE_URL: sqlite:////app/data/tickets.db
+
+      FRONTEND_URL: http://localhost:5173
+
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+
+      INCIDENT_USE_GEMINI: ${INCIDENT_USE_GEMINI:-false}
+      HINDSIGHT_API_URL: ${HINDSIGHT_API_URL:-}
+      HINDSIGHT_API_KEY: ${HINDSIGHT_API_KEY:-}
+      HINDSIGHT_BANK_ID: ${HINDSIGHT_BANK_ID:-resolvemind-incidents-demo}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
+
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+
+    volumes:
+
+      - backend_data:/app/data
+
+      - chroma_data:/app/chroma_db
+
+      - ./backend/operational_data:/app/operational_data
+
+    restart: unless-stopped
+
+
+volumes:
+
+  backend_data:
+
+  chroma_data:

@@ -1,0 +1,14 @@
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+google-genai
+sqlalchemy
+chromadb
+python-jose[cryptography]
+bcrypt
+python-multipart
+email-validator
+pytest
+python-dotenv
+httpx
+hindsight-client==1.3.2
